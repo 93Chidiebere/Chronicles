@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Chronicles Design System — dark mode only.
+   All colors HSL. Tokens map directly to the brand palette:
+   bg #0A0A0A · surface #111111 · elevated #1A1A1A · border #2A2A2A
+   primary #00C853 · amber #FFB300 · red #FF3D3D
+   text-primary #F0F0F0 · text-secondary #888888 · text-tertiary #444444
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;            /* #0A0A0A */
+    --foreground: 0 0% 94%;           /* #F0F0F0 */
+
+    --card: 0 0% 7%;                  /* #111111 */
+    --card-foreground: 0 0% 94%;
+
+    --elevated: 0 0% 10%;             /* #1A1A1A */
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 94%;
+
+    --primary: 164 66% 24%;          /* #0F4C3A - navy green */
+    --primary-foreground: 0 0% 94%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 94%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 53%;     /* #888888 */
+    --tertiary-foreground: 0 0% 27%;  /* #444444 */
+
+    --accent: 164 66% 24%;
+    --accent-foreground: 0 0% 94%;
+
+    --amber: 41 100% 50%;             /* #FFB300 */
+    --danger: 0 100% 62%;             /* #FF3D3D */
+
+    --destructive: 0 100% 62%;
+    --destructive-foreground: 0 0% 94%;
+
+    --border: 0 0% 16%;               /* #2A2A2A */
+    --input: 0 0% 10%;
+    --ring: 164 66% 24%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 4%;
+    --sidebar-foreground: 0 0% 94%;
+    --sidebar-primary: 164 66% 24%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 0 0% 94%;
+    --sidebar-border: 0 0% 16%;
+    --sidebar-ring: 164 66% 24%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body, #root {
+    @apply min-h-screen bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* react-international-phone dark overrides */
+  .react-international-phone-input-container {
+    width: 100%;
+  }
+  .react-international-phone-country-selector-button {
+    background-color: hsl(var(--input)) !important;
+    border: 1px solid hsl(var(--border)) !important;
+    border-right: none !important;
+    border-top-left-radius: 0.75rem !important;
+    border-bottom-left-radius: 0.75rem !important;
+    height: 48px !important;
+    padding: 0 10px !important;
+  }
+  .react-international-phone-input {
+    background-color: hsl(var(--input)) !important;
+    border: 1px solid hsl(var(--border)) !important;
+    color: hsl(var(--foreground)) !important;
+    border-top-right-radius: 0.75rem !important;
+    border-bottom-right-radius: 0.75rem !important;
+    height: 48px !important;
+    font-size: 16px !important;
+    width: 100% !important;
+  }
+  .react-international-phone-country-selector-dropdown {
+    background-color: hsl(var(--elevated)) !important;
+    border: 1px solid hsl(var(--border)) !important;
+    color: hsl(var(--foreground)) !important;
+  }
+  .react-international-phone-country-selector-dropdown__list-item:hover {
+    background-color: hsl(var(--card)) !important;
+  }
+}
